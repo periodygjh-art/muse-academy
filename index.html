@@ -67,14 +67,14 @@ button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]
   border-radius: 26px; box-shadow: var(--shadow);
   padding: 14px 16px; color: var(--theme-ink);
 }
-.nav-toprow { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.nav-toprow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 14px; }
 .nav-status { display: flex; gap: 9px; align-items: flex-start; font-weight: 800; line-height: 1.35; padding-top: 8px; }
 .nav-status svg { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; }
 .nav-status-text { display: flex; flex-direction: column; }
 .nav-status .dim { color: var(--theme-soft); font-weight: 700; }
-.nav-corner { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: 0 0 auto; }
+.nav-corner { display: flex; flex-direction: column; align-items: stretch; gap: 8px; justify-self: end; margin-left: auto; }
 .corner-btn {
-  display: inline-flex; align-items: center; gap: 9px;
+  display: flex; width: 100%; justify-content: flex-start; align-items: center; gap: 9px;
   border: 0; border-radius: 999px; padding: 8px 16px 8px 10px;
   font-weight: 800; font-size: .95rem; white-space: nowrap;
   background: var(--theme-chip-bg); color: var(--theme-chip-ink);
@@ -352,10 +352,10 @@ footer.site-footer { margin-top: 44px; text-align: center; color: var(--dim); fo
   /* Sticky bar stays compact on phone so it never eats the page. */
   .site-nav { margin: 0 -12px; padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 8px; }
   .nav-inner { border-radius: 20px; padding: 9px 11px; }
-  .nav-toprow { gap: 10px; }
-  .nav-status { font-size: .82rem; padding-top: 3px; gap: 6px; line-height: 1.3; }
+  .nav-toprow { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .nav-status { font-size: .82rem; padding-top: 3px; gap: 6px; line-height: 1.3; min-width: 0; }
   .nav-status svg { width: 15px; height: 15px; }
-  .nav-corner { gap: 5px; }
+  .nav-corner { gap: 5px; justify-self: end; margin-left: auto; }
   .corner-btn { font-size: .83rem; padding: 5px 11px 5px 7px; gap: 6px; }
   .corner-btn.mail { padding-left: 11px; }
   .nav-tabs { margin-top: 6px; gap: 1px 5px; }
